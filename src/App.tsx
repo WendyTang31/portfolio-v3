@@ -9,6 +9,7 @@ import { HavenCaseStudy } from "./pages/HavenCaseStudy";
 import { BirdFeetCaseStudy } from "./pages/BirdFeetCaseStudy";
 import { AliasCaseStudy } from "./pages/AliasCaseStudy";
 import { AliasGate } from "./components/alias/AliasGate";
+import { GooseGate } from "./pages/GooseGate";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -38,6 +39,7 @@ export default function App() {
         <Route path="/projects/rover" element={<RoverCaseStudy />} />
         <Route path="/projects/haven" element={<HavenCaseStudy />} />
         <Route path="/projects/bird-feet" element={<BirdFeetCaseStudy />} />
+        <Route path="/projects/goose" element={<GooseGate />} />
         <Route
           path="/projects/alias"
           element={

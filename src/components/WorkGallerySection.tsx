@@ -11,7 +11,7 @@ function WorkCardLink({
   work: Work;
   children: React.ReactNode;
 }) {
-  if (work.isLive && work.href && !work.locked) {
+  if (work.href && (work.isLive || work.locked)) {
     return (
       <Link to={work.href} className="block h-full">
         {children}
@@ -63,7 +63,7 @@ function WorkCard({ work, index }: { work: Work; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ delay: index * 0.05 }}
-      tabIndex={work.locked ? 0 : undefined}
+      tabIndex={work.locked && !work.href ? 0 : undefined}
       className="group flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black [a:hover_&]:shadow-[3px_3px_0px_rgba(17,17,17,0.12)]"
     >
       <div className="aspect-[8/5] w-full shrink-0 overflow-hidden bg-[#f3f3f3]">

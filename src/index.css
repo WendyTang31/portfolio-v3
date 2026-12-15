@@ -24,7 +24,7 @@
 @layer utilities {
   /* Keep the access note visible on phones and devices without hover. */
   @media (min-width: 40rem) and (hover: hover) and (pointer: fine) {
-    #work article:not(:hover, :focus-within) .work-access-label {
+    #work :is(a, div):has(> article):not(:hover, :focus-within) .work-access-label {
       grid-template-columns: 0fr;
       opacity: 0;
     }

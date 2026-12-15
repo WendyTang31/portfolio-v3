@@ -12,7 +12,7 @@ export type Work = {
   galleryImages?: string[];
   isLive: boolean;
   href: string | null;
-  /** Private work has a preview only, with no public case study. */
+  /** Private cards may link to a password prompt. */
   locked?: boolean;
 };
 
@@ -100,7 +100,7 @@ export const works: Work[] = [
     heroImage: goosePreviewUrl,
     isLive: false,
     locked: true,
-    href: null,
+    href: "/projects/goose",
   },
 ];
 

@@ -4,96 +4,88 @@ import { Lock } from "lucide-react";
 import { works, type Work } from "../data/works";
 import { ProjectImage } from "./ProjectImage";
 
-const [featuredWork, ...otherWorks] = works;
-
 function WorkCardLink({
   work,
   children,
-  className = "",
 }: {
   work: Work;
   children: React.ReactNode;
-  className?: string;
 }) {
-  if (work.isLive && work.href) {
+  if (work.isLive && work.href && !work.locked) {
     return (
-      <Link to={work.href} className={`block h-full ${className}`}>
+      <Link to={work.href} className="block h-full">
         {children}
       </Link>
     );
   }
 
-  return <div className={`h-full ${className}`}>{children}</div>;
+  return <div className="h-full">{children}</div>;
 }
 
-function WorkCard({
-  work,
-  index,
-  featured = false,
-}: {
-  work: Work;
-  index: number;
-  featured?: boolean;
-}) {
+function WorkCover({ work }: { work: Work }) {
+  if (work.locked) {
+    return (
+      <div className="relative grid h-full place-items-center bg-[#b8b3ac]">
+        {work.heroImage && (
+          <img
+            src={work.heroImage}
+            alt=""
+            className="absolute inset-0 h-full w-full scale-110 object-contain opacity-70 blur-[6px]"
+          />
+        )}
+        <span className="relative inline-flex items-center rounded-full bg-[#171717]/85 p-3 text-sm text-white">
+          <Lock aria-hidden="true" size={20} strokeWidth={1.6} />
+          <span className="work-access-label grid grid-cols-[1fr] motion-safe:transition-[grid-template-columns,opacity] motion-safe:duration-300">
+            <span className="overflow-hidden whitespace-nowrap">
+              <span className="pl-2 pr-1">Available upon request</span>
+            </span>
+          </span>
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <ProjectImage
+      src={work.heroImage}
+      alt={work.title}
+      placeholderLabel={work.title}
+      accent={work.accent}
+      className={`h-full w-full object-cover ${work.coverPosition ?? ""} transition-transform duration-500 group-hover:scale-[1.02]`}
+    />
+  );
+}
+
+function WorkCard({ work, index }: { work: Work; index: number }) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ delay: index * 0.05 }}
-      className="group flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-[3px_3px_0px_rgba(17,17,17,0.12)]"
+      tabIndex={work.locked ? 0 : undefined}
+      className="group flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black [a:hover_&]:shadow-[3px_3px_0px_rgba(17,17,17,0.12)]"
     >
-      <div
-        className={`w-full overflow-hidden bg-[#f3f3f3] ${
-          featured ? "aspect-[21/9] md:aspect-[2.4/1]" : "aspect-[3/2]"
-        }`}
-      >
-        <ProjectImage
-          src={work.heroImage}
-          alt={work.title}
-          placeholderLabel={`${work.title} — upload hero image`}
-          accent={work.accent}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-        />
+      <div className="aspect-[8/5] w-full shrink-0 overflow-hidden bg-[#f3f3f3]">
+        <WorkCover work={work} />
       </div>
 
-      <div
-        className={`flex flex-1 flex-col ${
-          featured ? "px-5 py-4 md:px-8 md:py-6" : "px-4 py-3.5 md:px-6 md:py-5"
-        }`}
-      >
+      <div className="flex flex-1 flex-col px-4 py-3.5 md:px-6 md:py-5">
         <div className="flex items-start justify-between gap-3">
-          <h3
-            className={`font-medium tracking-tight text-[#111] ${
-              featured ? "text-2xl md:text-3xl" : "text-lg md:text-xl"
-            }`}
-          >
+          <h3 className="text-lg font-medium tracking-tight text-[#111] md:text-xl">
             {work.title}
           </h3>
-          {work.locked ? (
-            <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[8px] uppercase tracking-widest text-gray-400">
-              <Lock size={10} strokeWidth={1.75} />
-              Locked
+          {!work.isLive && (
+            <span className="self-center font-mono text-[10px] uppercase tracking-widest text-gray-500">
+              {work.locked ? "Private" : "Soon"}
             </span>
-          ) : (
-            !work.isLive && (
-              <span className="shrink-0 font-mono text-[8px] uppercase tracking-widest text-gray-400">
-                Soon
-              </span>
-            )
           )}
         </div>
-        <p
-          className={`mt-1.5 leading-relaxed text-gray-600 ${
-            featured
-              ? "max-w-3xl text-base md:mt-2 md:text-lg"
-              : "line-clamp-2 text-sm md:text-[15px]"
-          }`}
-        >
+        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-gray-600 md:text-[15px]">
           {work.subtitle}
         </p>
-        <div className={`flex flex-wrap gap-1.5 ${featured ? "mt-3" : "mt-2"}`}>
-          {work.tags.slice(0, featured ? 4 : 3).map((tag) => (
+        <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
+          {work.tags.slice(0, 3).map((tag) => (
             <span
               key={tag}
               className="font-mono text-[8px] uppercase tracking-wider text-gray-500"
@@ -108,7 +100,7 @@ function WorkCard({
 }
 
 export function WorkGallerySection() {
-  if (!featuredWork) return null;
+  if (!works.length) return null;
 
   return (
     <section
@@ -125,18 +117,13 @@ export function WorkGallerySection() {
         <span className="font-bold text-gray-900">Selected Work</span>
       </motion.p>
 
-      <div className="mx-auto flex w-full max-w-[min(96vw,1760px)] flex-col gap-4 md:gap-5 lg:gap-6">
-        <WorkCardLink work={featuredWork}>
-          <WorkCard work={featuredWork} index={0} featured />
-        </WorkCardLink>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 md:gap-5 lg:gap-6">
-          {otherWorks.map((work, index) => (
-            <WorkCardLink key={work.slug} work={work}>
-              <WorkCard work={work} index={index + 1} />
-            </WorkCardLink>
-          ))}
-        </div>
+      {/* Put the second item of each pair underneath the first. Extra cards wrap normally. */}
+      <div className="mx-auto grid w-full max-w-[min(96vw,1760px)] auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 sm:[&>:nth-child(2)]:row-start-2 md:gap-5 lg:grid-cols-3 lg:gap-6 lg:[&>:nth-child(4)]:row-start-2">
+        {works.map((work, index) => (
+          <WorkCardLink key={work.slug} work={work}>
+            <WorkCard work={work} index={index} />
+          </WorkCardLink>
+        ))}
       </div>
     </section>
   );

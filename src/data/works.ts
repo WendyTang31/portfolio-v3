@@ -1,4 +1,5 @@
 import upscaledRenderUrl from "../assets/haven/upscaled-render.png";
+import goosePreviewUrl from "../assets/goose-preview.png";
 
 export type Work = {
   slug: string;
@@ -7,10 +8,11 @@ export type Work = {
   tags: string[];
   accent: string;
   heroImage: string | null;
+  coverPosition?: string;
   galleryImages?: string[];
   isLive: boolean;
   href: string | null;
-  /** Shown on the homepage, but the case study still asks for a password. */
+  /** Private work has a preview only, with no public case study. */
   locked?: boolean;
 };
 
@@ -25,6 +27,7 @@ export const works: Work[] = [
     tags: ["eHMI", "Interaction", "Research", "Hardware"],
     accent: "#D97706",
     heroImage: "/projects/ALIAS/hero1.png",
+    coverPosition: "object-[30%_center]",
     isLive: true,
     href: "/projects/alias",
   },
@@ -36,6 +39,7 @@ export const works: Work[] = [
     tags: ["Robotics", "Mechatronics", "Biomimicry", "Fabrication"],
     accent: "#634141",
     heroImage: "/projects/birdbot/hero-birdbot-assembly.webp",
+    coverPosition: "object-[center_20%]",
     galleryImages: [
       "/projects/birdbot/01.png",
       "/projects/birdbot/02.png",
@@ -43,6 +47,17 @@ export const works: Work[] = [
     ],
     isLive: true,
     href: "/projects/birdbot",
+  },
+  {
+    slug: "rover",
+    title: "NASA HERC Rover",
+    subtitle:
+      "Designing the steering for a human-powered Mars rover — concept testing, comparison, and carbon-fiber fabrication.",
+    tags: ["Robotics", "Team", "Fabrication"],
+    accent: "#3b4650",
+    heroImage: "/projects/rover/hero-rover.webp",
+    isLive: true,
+    href: "/projects/rover",
   },
   {
     slug: "haven",
@@ -60,17 +75,6 @@ export const works: Work[] = [
     href: "/projects/haven",
   },
   {
-    slug: "rover",
-    title: "NASA HERC Rover",
-    subtitle:
-      "Designing the steering for a human-powered Mars rover — concept testing, comparison, and carbon-fiber fabrication.",
-    tags: ["Robotics", "Team", "Fabrication"],
-    accent: "#3b4650",
-    heroImage: "/projects/rover/hero-rover.webp",
-    isLive: true,
-    href: "/projects/rover",
-  },
-  {
     slug: "bird-feet",
     title: "Landing Gripper",
     subtitle:
@@ -85,6 +89,18 @@ export const works: Work[] = [
     ],
     isLive: true,
     href: "/projects/bird-feet",
+  },
+  {
+    slug: "goose",
+    title: "Goose",
+    subtitle: "Design consulting for the robot works.",
+    tags: ["Robotics", "Industrial Design", "Consulting"],
+    accent: "#a9a39a",
+    // Only the 36 × 32 preview belongs in the site. Keep the original private.
+    heroImage: goosePreviewUrl,
+    isLive: false,
+    locked: true,
+    href: null,
   },
 ];
 

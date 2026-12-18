@@ -80,9 +80,9 @@ export const aliasResearch = {
   },
   test2: {
     title: "Test 2 — Style understanding",
-    body: "We tested the same eight messages in four styles, from abstract to literal — abstract geometry, traffic-sign iconography, emoji/pictogram, and plain text — scoring each for clarity and for visual stimulation (how much it grabs attention, which for a driver is a cost).",
+    body: "We presented eight messages in four styles. Participants rated how clearly each design communicated its message and how visually stimulating it felt.",
     finding:
-      "Representative imagery reads clearest — but it's also the most stimulating. Faces won for emotion; convention won for intention.",
+      "Faces helped people read emotions. The warning sign earned the highest clarity rating for “Pay attention.”",
     direction:
       "Direction: use representative imagery in a low-stimulation style — legible enough to read at a glance, calm enough not to distract the driver, and quiet enough to sit inside a brand's design language.",
     styles: ["Abstract", "Traffic sign", "Emoji", "Text"] as const,
@@ -97,7 +97,7 @@ export const aliasResearch = {
       "I see you",
     ],
     summary:
-      "Test 2: representative imagery (emoji/pictogram) scored highest for clarity and also highest for stimulation. Faces won for emotion; traffic-sign convention won for intention.",
+      "Eight messages shown as abstract shapes, signs, pictograms and words.",
     image: "test-2-graphics.png",
     photo: "test-2-web.jpg",
     photoAlt: "Works-like LED panel mounted on a car hood, showing liquid-pixel rings.",
@@ -122,7 +122,7 @@ export const aliasResearch = {
     systemsMap: "system-map-slide.png",
     systemsMapAlt: "Systems map: clarity and empathy build safety; aggression erodes it.",
     summary:
-      "Test 3 compared ALIAS to horn, gesture, or nothing. Pay attention improved clarity by 2.5; emergency by 2.4. Frustration and apology did not get clearer but empathy still rose. Yielding was the only case where aggression increased, when the symbol pictured an elderly pedestrian.",
+      "The ALIAS group rated empathy higher in all seven scenarios. Aggression rose for yielding and apology.",
     rows: [
       {
         scenario: "Pay attention",
@@ -181,12 +181,9 @@ export const aliasLiquid = {
   h2: "Liquid Pixel",
   intro:
     "HMG's light language is built from separate square pixels. We reimagined them as bubbles of ink: surfaces that meet, merge, swell, and collapse under real physics — light that behaves like a living thing instead of a grid switching on and off.",
-  file: "liquid-pixel.mp4",
-  alt: "Liquid Pixel light language: ink-like pixels growing, merging, and traveling.",
-  studioBefore: "We created the software with ",
-  studioEmphasis: "AI AGENT",
-  studioAfter:
-    " — liquid studio, a local, deterministic editor for designing and controlling dot-matrix/LED morphing animations, combining animation, procedural math, hardware mapping, and research-data generation in one tool.",
+  studioBefore: "We built Liquid Studio with ",
+  studioEmphasis: "an AI agent",
+  studioAfter: " to design and test motion on LED displays. Try a transition or see how breathing and gaze change the shape of the ink.",
   liveLabel: "The tool is live in the browser.",
   liveHref: "https://wendytang31.github.io/Liquid-Pixel-studio/",
   tools: [

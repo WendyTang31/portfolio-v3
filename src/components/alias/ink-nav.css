@@ -10,11 +10,4 @@
 #inkChapters small{font:11px monospace;color:#777}
 #inkChapters a[aria-current] small{color:#af5000;font-weight:bold}
 #inkChapters a:hover,#inkChapters a:focus-visible{background:#eeeae2}
-.studioDemo{position:relative;display:grid;place-items:center;margin:32px auto 0;isolation:isolate;background:#15191f}
-.studioDemo video{width:100%;display:block;pointer-events:none}
-.studioDemo span{position:absolute;background:#fdfcf9;color:#141414;padding:14px 22px;border-radius:40px;font:500 16px system-ui;opacity:0;transform:translateY(6px);transition:.22s}
-.studioDemo:after{content:"";position:absolute;inset:0;background:#0005;opacity:0;transition:.22s}
-.studioDemo:is(:hover,:focus-visible):after,.studioDemo:is(:hover,:focus-visible) span{opacity:1;transform:none}
-.studioDemo span{z-index:1}
-@media(hover:none){.studioDemo span{opacity:1;bottom:12px;font-size:13px;padding:10px 16px;transform:none}}
-@media(prefers-reduced-motion:reduce){.inkIndex circle,.inkIndex #inkChapters,.inkIndex[data-open=true] #inkChapters,.studioDemo span,.studioDemo:after{transition:none}}
+@media(prefers-reduced-motion:reduce){.inkIndex circle,.inkIndex #inkChapters,.inkIndex[data-open=true] #inkChapters{transition:none}}

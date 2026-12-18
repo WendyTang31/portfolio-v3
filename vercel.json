@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/alias-research",
+      "destination": "/alias-research/index.html"
+    },
+    {
+      "source": "/alias-research/",
+      "destination": "/alias-research/index.html"
+    },
+    {
       "source": "/((?!.*\\..*).*)",
       "destination": "/index.html"
     }

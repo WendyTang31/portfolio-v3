@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import "../alias.css";
 import { Footer } from "../components/Footer";
 import { ProjectNav } from "../components/case-study/ProjectNav";
@@ -207,6 +207,11 @@ export function AliasCaseStudy() {
         <div className="alias-wrap">
           <FadeUp>
             <h2 className="text-2xl font-semibold tracking-tight md:text-[1.75rem]">{aliasResearch.intro}</h2>
+            <a href="/alias-research/" target="_blank" rel="noopener noreferrer"
+              className="alias-mono mt-5 inline-flex items-center gap-3 border-b border-current pb-1 text-sm hover:text-[var(--accent)]">
+              Explore the full research <ArrowUpRight size={17} aria-hidden="true" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </FadeUp>
 
           <FadeUp className="mt-16">
@@ -322,21 +327,7 @@ export function AliasCaseStudy() {
             <h2 className="alias-h2 text-[var(--glow)]">{aliasLiquid.h2}</h2>
             <p className="alias-body mt-6 text-[var(--dark-ink)]/80">{aliasLiquid.intro}</p>
           </FadeUp>
-          <FadeUp className="mt-12 flex justify-center">
-            <div className="w-full max-w-[34rem]">
-              <AliasMedia
-                file={aliasLiquid.file}
-                caption={aliasLiquid.alt}
-                alt={aliasLiquid.alt}
-                kind="video"
-                dark
-                aspect="w-full"
-              />
-            </div>
-          </FadeUp>
-          <FadeUp>
-            <LiquidStudio />
-          </FadeUp>
+          <LiquidStudio />
           <FadeUp className="mt-16">
             <h2 className="text-xl font-semibold tracking-tight text-[var(--glow)] md:text-2xl">
               {aliasTech.h2}

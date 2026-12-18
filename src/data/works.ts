@@ -1,5 +1,5 @@
-import upscaledRenderUrl from "../assets/haven/upscaled-render.png";
-import goosePreviewUrl from "../assets/goose-preview.png";
+import upscaledRenderUrl from "../assets/haven/upscaled-render-display.webp";
+import goosePreviewUrl from "../assets/goose-preview-display.webp";
 
 export type Work = {
   slug: string;
@@ -26,7 +26,7 @@ export const works: Work[] = [
       "A communication language that lets a car express what a horn never could.",
     tags: ["eHMI", "Interaction", "Research", "Hardware"],
     accent: "#D97706",
-    heroImage: "/projects/ALIAS/hero1.png",
+    heroImage: "/projects/ALIAS/hero1-display.webp",
     coverPosition: "object-[30%_center]",
     isLive: true,
     href: "/projects/alias",
@@ -38,7 +38,7 @@ export const works: Work[] = [
       "A bird-inspired legged robot whose intelligence lives in its structure — a passive, tendon-driven leg built to move efficiently and legibly.",
     tags: ["Robotics", "Mechatronics", "Biomimicry", "Fabrication"],
     accent: "#634141",
-    heroImage: "/projects/birdbot/hero-birdbot-assembly.webp",
+    heroImage: "/projects/birdbot/hero-birdbot-assembly-display.webp",
     coverPosition: "object-[center_20%]",
     galleryImages: [
       "/projects/birdbot/01.png",
@@ -55,7 +55,7 @@ export const works: Work[] = [
       "Designing the steering for a human-powered Mars rover — concept testing, comparison, and carbon-fiber fabrication.",
     tags: ["Robotics", "Team", "Fabrication"],
     accent: "#3b4650",
-    heroImage: "/projects/rover/hero-rover.webp",
+    heroImage: "/projects/rover/hero-rover-display.webp",
     isLive: true,
     href: "/projects/rover",
   },
@@ -81,7 +81,7 @@ export const works: Work[] = [
       "Bio-inspired landing gear from bird feet — an adaptive mechanism for aircraft and drones on uneven terrain.",
     tags: ["Biomimicry", "Mechanisms", "UAM", "Prototyping"],
     accent: "#4a5648",
-    heroImage: "/projects/bird-feet/cover.png",
+    heroImage: "/projects/bird-feet/cover-display.webp",
     galleryImages: [
       "/projects/bird-feet/11-result-still.png",
       "/projects/bird-feet/08-prototype-assembly.jpg",

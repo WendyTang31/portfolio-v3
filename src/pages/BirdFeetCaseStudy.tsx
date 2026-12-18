@@ -1,3 +1,4 @@
+import { ViewportVideo } from "../components/ViewportVideo";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
@@ -184,7 +185,7 @@ export function BirdFeetCaseStudy() {
               <div key={study.file}>
                 <div className="overflow-hidden rounded-lg border border-gray-200 bg-black">
                   {study.type === "video" ? (
-                    <video
+                    <ViewportVideo
                       className="aspect-[4/3] w-full object-cover"
                       src={`${BIRD_FEET_ASSET_BASE}/${study.file}`}
                       poster={
@@ -248,7 +249,7 @@ export function BirdFeetCaseStudy() {
                       <div key={item.file}>
                         <div className="overflow-hidden rounded-lg border border-gray-200 bg-black">
                           {item.type === "video" ? (
-                            <video
+                            <ViewportVideo
                               className="aspect-[4/3] w-full object-cover"
                               src={`${BIRD_FEET_ASSET_BASE}/${item.file}`}
                               autoPlay
@@ -295,7 +296,7 @@ export function BirdFeetCaseStudy() {
             {birdFeetResult.demos.map((demo) => (
               <div key={demo.file}>
                 <div className="overflow-hidden rounded-lg border border-gray-200 bg-black">
-                  <video
+                  <ViewportVideo
                     className="aspect-[4/3] w-full object-cover"
                     src={`${BIRD_FEET_ASSET_BASE}/${demo.file}`}
                     poster={`${BIRD_FEET_ASSET_BASE}/${demo.poster}`}

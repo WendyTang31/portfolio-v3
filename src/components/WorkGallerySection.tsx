@@ -27,7 +27,7 @@ function WorkCover({ work }: { work: Work }) {
     return (
       <div className="relative grid h-full place-items-center bg-[#b8b3ac]">
         {work.heroImage && (
-          <img
+          <img loading="lazy" decoding="async"
             src={work.heroImage}
             alt=""
             className="absolute inset-0 h-full w-full scale-110 object-contain opacity-70 blur-[6px]"

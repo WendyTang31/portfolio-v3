@@ -1,3 +1,4 @@
+import { ViewportVideo } from "../ViewportVideo";
 import { useState } from "react";
 import { PlaceholderImage } from "../PlaceholderImage";
 import { ProjectImage } from "../ProjectImage";
@@ -44,7 +45,7 @@ export function CaseStudyVideo({
   }
 
   return (
-    <video
+    <ViewportVideo
       src={src}
       poster={poster}
       className={className}

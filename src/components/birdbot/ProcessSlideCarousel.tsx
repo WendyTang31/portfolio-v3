@@ -1,3 +1,4 @@
+import { ViewportVideo } from "../ViewportVideo";
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -50,7 +51,7 @@ export function ProcessSlideCarousel({ slides, alt }: ProcessSlideCarouselProps)
                 className="max-h-full max-w-full object-contain"
               />
             ) : (
-              <video
+              <ViewportVideo
                 key={activeSlide.file}
                 src={`/projects/birdbot/${activeSlide.file}`}
                 poster={

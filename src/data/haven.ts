@@ -1,7 +1,7 @@
 // Haven — simple case-study outline. Media in Public/projects/haven/
 // Hero imported so Vite serves it reliably.
 
-import upscaledRenderUrl from "../assets/haven/upscaled-render.png";
+import upscaledRenderUrl from "../assets/haven/upscaled-render-wide.webp";
 
 export const HAVEN_ACCENT = "#6e7a64";
 export const HAVEN_ASSET_BASE = "/projects/haven";

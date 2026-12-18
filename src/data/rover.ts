@@ -7,7 +7,7 @@ export const roverHero = {
     "Designing the steering for a human-powered Mars rover — where a hard mechanical problem became a design decision.",
   youtubeVideo:
     "https://www.youtube.com/embed/vxJUGhOyEZM?autoplay=1&mute=1&loop=1&playlist=vxJUGhOyEZM&controls=0&modestbranding=1&rel=0&playsinline=1",
-  image: `${ROVER_ASSET_BASE}/hero-rover.webp`,
+  image: `${ROVER_ASSET_BASE}/hero-rover-wide.webp`,
   frontRender: `${ROVER_ASSET_BASE}/front-render.png`,
   frontRenderAlt: "Front CAD render of the NASA HERC rover",
 };
@@ -67,7 +67,7 @@ export const roverComparison = {
   headline: "Two ways to steer — and a real tradeoff between them.",
   left: {
     name: "Crank · four-bar steering",
-    image: `${ROVER_ASSET_BASE}/result-render.png`,
+    image: `${ROVER_ASSET_BASE}/result-render-display.webp`,
     points: [
       "Dual-pivot four-bar linkage with more optimal tie-rod geometry.",
       "Larger steering angles and reduced bump steer.",

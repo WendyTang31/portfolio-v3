@@ -1,3 +1,4 @@
+import { ViewportVideo } from "../ViewportVideo";
 import { useEffect, useState } from "react";
 import { ALIAS_ACCENT, ALIAS_ASSET_BASE } from "../../data/alias";
 
@@ -64,7 +65,7 @@ export function AliasMedia({
 
   if (kind === "video" || kind === "film") {
     return (
-      <video
+      <ViewportVideo
         src={src}
         poster={posterSrc}
         aria-label={alt}
@@ -73,7 +74,7 @@ export function AliasMedia({
         muted
         loop={kind !== "film"}
         playsInline
-        preload={kind === "film" ? "metadata" : "auto"}
+        preload="metadata"
         controls={kind === "film"}
         onError={() => setFailed(true)}
       />
@@ -81,7 +82,7 @@ export function AliasMedia({
   }
 
   return (
-    <img
+    <img loading="lazy" decoding="async"
       src={src}
       alt={alt}
       className={`${aspect} w-full ${objectFit}`}

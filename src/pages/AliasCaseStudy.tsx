@@ -390,6 +390,7 @@ export function AliasCaseStudy() {
                 </p>
                 <div className="mt-6 overflow-hidden">
                   <AliasMedia
+                    kind="video"
                     file={scene.file}
                     caption={scene.caption}
                     alt={scene.alt}

@@ -13,7 +13,7 @@ export const aliasHero = {
   subline: "A communication language that lets a car express what a horn never could.",
   meta: "ALIAS  ·  Design research + interaction + hardware  ·  Fangzhuo Tang with Ryan Lee",
   video: `${ALIAS_ASSET_BASE}/hero-short.mp4`,
-  poster: `${ALIAS_ASSET_BASE}/hero1.png`,
+  poster: `${ALIAS_ASSET_BASE}/hero1-wide.webp`,
   videoLabel: "hero-short.mp4",
   videoCaption:
     "Concept short-film loop, or the works-like car light band in motion — muted autoplay.",
@@ -24,7 +24,7 @@ export const aliasMask = {
   p1: "For over a hundred years, a driver's only ways to speak have been the horn, the headlight, and the hand. Sealed in glass and steel, the person disappears into traffic — and the same anonymity that online profiles give us on the internet, the car gives us on the road.",
   p2: "Psychiatrist Adam Stern describes road rage as the product of emotional distance: physical separation plus constant small misreadings. Philip Zimbardo's deindividuation studies found the same thing decades earlier — people hidden behind a mask punish more, and feel less. The car is that mask, worn by everyone at once.",
   wall: "What if the car could unmask the driver instead of hiding them?",
-  imageFile: "hero1.png",
+  imageFile: "hero1-wide.webp",
   imageAlt: "Studio render of the ALIAS concept car with a liquid-pixel front skin.",
   stats: [
     { value: "96%", label: "of drivers admit to aggressive driving behavior" },
@@ -240,21 +240,21 @@ export const aliasScenarios = [
     title: "Mild frustration",
     caption:
       "A driver gets cut off; the band shows a restrained flush of frustration instead of a horn blast.",
-    file: "render-animation/mild-frustration.gif",
+    file: "render-animation/mild-frustration.mp4",
     alt: "ALIAS render animation for mild frustration.",
   },
   {
     label: "S1 · EMOTION",
     title: "Apology",
     caption: "The other car answers with a sign for sorry.",
-    file: "render-animation/apology.gif",
+    file: "render-animation/apology.mp4",
     alt: "ALIAS render animation for apology.",
   },
   {
     label: "S1 · EMOTION",
     title: "Happiness / thanks",
     caption: "The moment resolves; the driver leaves easy.",
-    file: "render-animation/happiness.gif",
+    file: "render-animation/happiness.mp4",
     alt: "ALIAS render animation for thanks.",
   },
   {
@@ -262,21 +262,21 @@ export const aliasScenarios = [
     title: "Pay attention",
     caption:
       "Merging into traffic with a runner crossing; the car draws the runner's eye and waves them through.",
-    file: "render-animation/pay-attention.gif",
+    file: "render-animation/pay-attention.mp4",
     alt: "ALIAS render animation for pay attention.",
   },
   {
     label: "S2 · INTENTION",
     title: "Going now",
     caption: "At a four-way standoff, one car simply says going — and goes.",
-    file: "render-animation/going now.gif",
+    file: "render-animation/going now.mp4",
     alt: "ALIAS render animation for going now.",
   },
   {
     label: "S3 · STATUS",
     title: "Emergency",
     caption: "A driver racing to a flight signals urgency to everyone around.",
-    file: "render-animation/emergency.gif",
+    file: "render-animation/emergency.mp4",
     alt: "ALIAS render animation for emergency.",
   },
   {
@@ -284,14 +284,14 @@ export const aliasScenarios = [
     title: "I see you",
     caption:
       "A nervous motorcyclist filtering past sees the car acknowledge them, and passes reassured; a car holds for an elderly pedestrian still in the crosswalk.",
-    file: "render-animation/i-see-you.gif",
+    file: "render-animation/i-see-you.mp4",
     alt: "ALIAS render animation for I see you.",
   },
   {
     label: "S3 · STATUS",
     title: "Human to AV mode",
     caption: "The band shows the shift from a human driver to autonomous mode.",
-    file: "render-animation/human-av.gif",
+    file: "render-animation/human-av.mp4",
     alt: "ALIAS render animation for human to AV mode.",
   },
 ];

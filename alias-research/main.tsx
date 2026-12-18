@@ -1,3 +1,4 @@
+import { ViewportVideo } from "../src/components/ViewportVideo";
 import { useState, useEffect, useRef, useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowDown, ArrowLeft } from 'lucide-react'
@@ -194,8 +195,8 @@ function VideoPair({choice,choose}:{choice:number,choose:(i:number)=>void}){
       const label=group+' · '+(i?'ALIAS display':'Existing method')
       const title=messages[choice]+' / '+label
       return <figure key={url}>
-        {choice===6?<video controls muted playsInline preload="metadata" aria-label={title} src={base+'emergency'+group+'.mp4#t=0.2'}/>
-          :<iframe title={title} src={'https://www.youtube-nocookie.com/embed/'+new URL(url).searchParams.get('v')+'?rel=0&playsinline=1'}
+        {choice===6?<ViewportVideo controls muted playsInline preload="metadata" aria-label={title} src={base+'emergency'+group+'.mp4#t=0.2'}/>
+          :<iframe loading="lazy" title={title} src={'https://www.youtube-nocookie.com/embed/'+new URL(url).searchParams.get('v')+'?rel=0&playsinline=1'}
             allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>}
         <figcaption>{label}<a href={url} target="_blank" rel="noreferrer">Original clip ↗</a></figcaption>
       </figure>
@@ -383,7 +384,7 @@ function Results(){
       <div className="kicker">Hyundai Regeneration Studio　 /　Summer 2026</div>
       <h1>Can a car say <i>sorry?</i></h1>
       <div className="lead"><p>We asked drivers, riders and pedestrians how they read a car’s intentions. In our video study, an apology felt more empathetic even when people struggled to understand it.</p><a className="under" href="#results/road">Explore the findings <ArrowDown size={17}/></a></div>
-      <figure><video src={media+"apology.mp4"} autoPlay muted loop playsInline controls aria-label="ALIAS apology animation on the rear of a car" poster={base+'hero-poster.jpg'}/><figcaption>Apology · animation study, rear display<span>Wendy Tang &amp; Ryan Lee</span></figcaption></figure>
+      <figure><ViewportVideo src={media+"apology.mp4"} autoPlay muted loop playsInline controls aria-label="ALIAS apology animation on the rear of a car" poster={base+'hero-poster.jpg'}/><figcaption>Apology · animation study, rear display<span>Wendy Tang &amp; Ryan Lee</span></figcaption></figure>
     </div>
     <div className="results-layout">
     <Contents list={resultsIndex} slug="results"/>
@@ -547,8 +548,10 @@ function App(){
         <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"/>
       </filter>
     </defs></svg>
-    <header><nav><a className="brand" href="#results"><LiquidMark/>ALIAS <span>Research</span></a>
-    <div>{[['results','2026 Results'],['methods','Methodology'],['materials','Materials']].map(([id,title])=><a href={'#'+id} key={id} aria-current={tab===id?'page':undefined}>{title}</a>)}</div>
+    <header><nav><div className="report-identity">
+      <a className="back-to-alias" href="/projects/alias#research"><ArrowLeft size={14} aria-hidden="true"/> Back to ALIAS</a>
+      <a className="brand" href="#results"><LiquidMark/>ALIAS <span>Research</span></a></div>
+    <div className="research-tabs">{[['results','2026 Results'],['methods','Methodology'],['materials','Materials']].map(([id,title])=><a href={'#'+id} key={id} aria-current={tab===id?'page':undefined}>{title}</a>)}</div>
     <a className="maplink" href="#results/map">System map <ArrowDown size={16}/></a></nav></header>
     <main>{tab==='results'?<Results/>:<Reading key={tab} methods={tab==='methods'} scenario={messages[+arg]?+arg:0}/>}</main>
     <footer><a href="/projects/alias"><ArrowLeft size={16}/> ALIAS project</a><span>Wendy Tang &amp; Ryan Lee · 2026</span><a href={'#'+tab} onClick={()=>window.scrollTo(0,0)}>Back to top ↑</a></footer>

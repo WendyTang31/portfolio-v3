@@ -3,7 +3,7 @@ export const birdbotHero = {
   tagline:
     "A emu-tendon inspired walking bipedal leg that stores its intelligence in structure.",
   video: "/projects/birdbot/hero-loop.mp4",
-  poster: "/projects/birdbot/hero-birdbot-assembly.webp",
+  poster: "/projects/birdbot/hero-birdbot-assembly-wide.webp",
   frontRender: "/projects/birdbot/render/front.png",
 };
 
@@ -132,7 +132,7 @@ export const whatItDoesNow = {
     "It recreates the walking gait with a simplified hardware system — two motors per leg, four total.",
   ],
   assemblyVideo: "/projects/birdbot/passive-standing.mp4",
-  assemblyPoster: "/projects/birdbot/hero-birdbot-assembly.webp",
+  assemblyPoster: "/projects/birdbot/hero-birdbot-assembly-wide.webp",
   assemblyParts: [
     "String tensioner",
     "Slider",

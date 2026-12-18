@@ -33,7 +33,7 @@ export function ProjectImage({
   }
 
   return (
-    <img
+    <img loading="lazy" decoding="async"
       key={src}
       src={src}
       alt={alt}

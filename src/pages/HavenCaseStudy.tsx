@@ -1,3 +1,4 @@
+import { ViewportVideo } from "../components/ViewportVideo";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
@@ -144,7 +145,7 @@ function Media({
   return (
     <div className={containerClass}>
       {type === "video" ? (
-        <video
+        <ViewportVideo
           src={src}
           className={mediaClass}
           autoPlay
@@ -370,7 +371,7 @@ export function HavenCaseStudy() {
                   {item.body}
                 </p>
                 <div className="mt-6 aspect-[9/19] overflow-hidden rounded-2xl border border-gray-200 bg-[#1a1a1a]">
-                  <video
+                  <ViewportVideo
                     src={`${HAVEN_ASSET_BASE}/${item.video}`}
                     className={item.videoClass}
                     autoPlay

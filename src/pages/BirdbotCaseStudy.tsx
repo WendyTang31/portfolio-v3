@@ -1,3 +1,4 @@
+import { ViewportVideo } from "../components/ViewportVideo";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
@@ -57,7 +58,7 @@ export function BirdbotCaseStudy({ standalone = false }: { standalone?: boolean 
   return (
     <div className="min-h-screen bg-[#fcfcfc]">
       <section className="relative h-[100svh] w-full overflow-hidden">
-        <video
+        <ViewportVideo
           className="absolute inset-0 h-full w-full object-cover"
           src={birdbotHero.video}
           poster={birdbotHero.poster}
@@ -151,7 +152,7 @@ export function BirdbotCaseStudy({ standalone = false }: { standalone?: boolean 
             {theInsight.passiveMechanism}
           </p>
           <div className="mt-8 overflow-hidden rounded-lg border border-gray-200 bg-black">
-            <video
+            <ViewportVideo
               className="aspect-[16/10] w-full object-cover"
               src={theInsight.ostrichVideo}
               autoPlay
@@ -178,7 +179,7 @@ export function BirdbotCaseStudy({ standalone = false }: { standalone?: boolean 
             ))}
           </div>
           <div className="mt-10 overflow-hidden rounded-lg border border-gray-200">
-            <video
+            <ViewportVideo
               className="aspect-[16/10] w-full object-cover"
               src={whatItDoesNow.assemblyVideo}
               poster={whatItDoesNow.assemblyPoster}
@@ -212,7 +213,7 @@ export function BirdbotCaseStudy({ standalone = false }: { standalone?: boolean 
           </p>
           <div className="mt-10 flex justify-center">
             <div className="flex items-stretch gap-3">
-              <video
+              <ViewportVideo
                 className="h-auto w-auto max-h-[92vh] max-w-full object-contain"
                 src={gaitResults.video}
                 autoPlay

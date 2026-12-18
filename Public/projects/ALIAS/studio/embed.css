@@ -1,0 +1,35 @@
+/* Fit the original panels inside the portfolio without scaling pointer coordinates. */
+html { color-scheme: dark; }
+body { padding: 8px; gap: 8px; }
+body .topbar, body .main, body .strip { width: 100%; }
+body #inkbar { margin: 0 auto; }
+.main .cwrap { width: min(100%, max(340px, 100vh - 295px)); }
+.main .layers, .main .props { max-height: max(400px, 100vh - 238px); }
+.main .tlbar { flex-wrap: wrap; }
+.main .tl { min-width: 95px; }
+@media (max-width: 1170px) {
+  .main .layers { width: 135px; }
+  .main .props { width: 306px; }
+  .main .center { min-width: 0; }
+  .topbar button, #inkbar button { padding-inline: 7px; }
+  .topbar .brand h1 span { display: none; }
+}
+@media (max-width: 890px) {
+  body .main { display: grid; grid-template-columns: minmax(0, 1fr) 306px; }
+  .main .center { grid-area: 1 / 1; }
+  .main .props { grid-area: 1 / 2 / 4; }
+  .main .toolbar { flex-direction: row; flex-wrap: wrap; }
+  .main .layers, .main .props { width: 100%; min-width: 0; }
+  .main .layers { max-height: 150px; }
+  body .topbar, body #inkbar { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: thin; }
+  .topbar > *, #inkbar > * { flex-shrink: 0; }
+}
+@media (max-width: 645px) {
+  body .main { grid-template-columns: minmax(0, 1fr); }
+  .main .props { grid-area: 2 / 1; max-height: 390px; padding-inline: 8px; }
+  .main .cwrap { width: min(100%, 38vh); }
+  .main .tlbar { padding: 6px; gap: 5px; }
+  .main .tl { order: 1; flex-basis: 100%; }
+  .main .props #tabs4 button { padding: 5px; font-size: 12px; gap: 4px; }
+  .strip .chip canvas { width: 66px; height: auto; }
+}

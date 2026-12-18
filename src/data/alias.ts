@@ -181,9 +181,11 @@ export const aliasLiquid = {
   h2: "Liquid Pixel",
   intro:
     "HMG's light language is built from separate square pixels. We reimagined them as bubbles of ink: surfaces that meet, merge, swell, and collapse under real physics — light that behaves like a living thing instead of a grid switching on and off.",
-  studioBefore: "We built Liquid Studio with ",
+  file: "liquid-pixel.mp4",
+  alt: "Liquid Pixel light language: ink-like pixels growing, merging, and traveling.",
+  studioBefore: "We built Liquid Pixel Studio with ",
   studioEmphasis: "an AI agent",
-  studioAfter: " to design and test motion on LED displays. Try a transition or see how breathing and gaze change the shape of the ink.",
+  studioAfter: " to design and test motion on LED displays. Choose an example and drag the sliders to adjust the motion.",
   liveLabel: "The tool is live in the browser.",
   liveHref: "https://wendytang31.github.io/Liquid-Pixel-studio/",
   tools: [

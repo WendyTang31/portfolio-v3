@@ -327,6 +327,18 @@ export function AliasCaseStudy() {
             <h2 className="alias-h2 text-[var(--glow)]">{aliasLiquid.h2}</h2>
             <p className="alias-body mt-6 text-[var(--dark-ink)]/80">{aliasLiquid.intro}</p>
           </FadeUp>
+          <FadeUp className="mt-12 flex justify-center">
+            <div className="w-full max-w-[34rem]">
+              <AliasMedia
+                file={aliasLiquid.file}
+                caption={aliasLiquid.alt}
+                alt={aliasLiquid.alt}
+                kind="video"
+                dark
+                aspect="aspect-[2648/2792]"
+              />
+            </div>
+          </FadeUp>
           <LiquidStudio />
           <FadeUp className="mt-16">
             <h2 className="text-xl font-semibold tracking-tight text-[var(--glow)] md:text-2xl">

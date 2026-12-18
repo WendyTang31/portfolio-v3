@@ -8,7 +8,7 @@ export const roverHero = {
   youtubeVideo:
     "https://www.youtube.com/embed/vxJUGhOyEZM?autoplay=1&mute=1&loop=1&playlist=vxJUGhOyEZM&controls=0&modestbranding=1&rel=0&playsinline=1",
   image: `${ROVER_ASSET_BASE}/hero-rover-wide.webp`,
-  frontRender: `${ROVER_ASSET_BASE}/front-render.png`,
+  frontRender: `${ROVER_ASSET_BASE}/front-render-screen.webp`,
   frontRenderAlt: "Front CAD render of the NASA HERC rover",
 };
 
@@ -51,12 +51,12 @@ export const roverApproach = {
   gallery: [
     {
       type: "image" as const,
-      file: "cardboard-steering.jpg",
+      file: "cardboard-steering-screen.webp",
       caption: "Cardboard models to read steering geometry by hand.",
     },
     {
       type: "image" as const,
-      file: "integration-sketch.jpg",
+      file: "integration-sketch-screen.webp",
       caption: "Sketching the steering integration onto the chassis.",
     },
   ],
@@ -76,7 +76,7 @@ export const roverComparison = {
   },
   right: {
     name: "Horizontal · bearing steering",
-    image: `${ROVER_ASSET_BASE}/horizontal.png`,
+    image: `${ROVER_ASSET_BASE}/horizontal-screen.webp`,
     points: [
       "Centrally pivoted handlebar that mirrors bicycle ergonomics.",
       "Familiar to ride, but constrained by chassis geometry.",

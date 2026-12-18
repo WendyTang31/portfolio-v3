@@ -41,10 +41,10 @@ export const aliasStatement = {
 export const aliasNature = {
   h2: "Communication is a survival skill",
   body: "Every social animal, humans included, communicates through more than one channel at once — color, rhythm, motion, sound. Nature does it to survive and to bond; humans layered abstract symbols and language on top. We looked to that multi-channel logic — the way cuttlefish skin grows a pattern rather than switching it on — as the model for a light that behaves like a living surface.",
-  image: "Final Presentation (3).png",
+  image: "Final Presentation (3)-screen.webp",
   imageAlt:
     "Three-panel nature reference: cuttlefish camouflage, social grooming, and human cave symbols.",
-  whatIfImage: "side-render.jpg",
+  whatIfImage: "side-render-screen.webp",
   whatIfAlt: "Side profile of the ALIAS concept car.",
   whatIfCopy:
     "A vehicle that expresses the driver's humanity, conveying a wider range of intentions and emotions beyond the current method of headlights and horns",
@@ -53,7 +53,7 @@ export const aliasNature = {
 export const aliasMarket = {
   h2: "Carmakers have tried to give cars a bigger vocabulary",
   gap: "Most of these speak about the car. ALIAS is built to speak between road users.",
-  image: "Final Presentation (2).png",
+  image: "Final Presentation (2)-screen.webp",
   imageAlt:
     "Prior eHMI examples: color-changing body panels, pixel lighting, expressive virtual eyes, and projected road signals.",
 };

@@ -105,7 +105,7 @@ export function BirdbotCaseStudy({ standalone = false }: { standalone?: boolean 
             <ProjectImage
               src={birdbotHero.frontRender}
               alt="BURB bipedal robotic leg, front CAD render"
-              placeholderLabel="front.png"
+              placeholderLabel="front-screen.webp"
               className="w-full h-auto object-contain"
             />
           </div>

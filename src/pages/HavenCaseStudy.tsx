@@ -202,6 +202,7 @@ export function HavenCaseStudy() {
       <section className="relative h-[100svh] w-full overflow-hidden">
         <ProjectImage
           src={havenHero.render}
+          priority
           alt={havenHero.title}
           placeholderLabel="upscaled-render.png"
           accent={HAVEN_ACCENT}

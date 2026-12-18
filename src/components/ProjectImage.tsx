@@ -7,6 +7,7 @@ type ProjectImageProps = {
   placeholderLabel: string;
   className?: string;
   accent?: string;
+  priority?: boolean;
 };
 
 export function ProjectImage({
@@ -15,6 +16,7 @@ export function ProjectImage({
   placeholderLabel,
   className = "",
   accent,
+  priority = false,
 }: ProjectImageProps) {
   const [failed, setFailed] = useState(false);
 
@@ -33,7 +35,10 @@ export function ProjectImage({
   }
 
   return (
-    <img loading="lazy" decoding="async"
+    <img
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : undefined}
+      decoding="async"
       key={src}
       src={src}
       alt={alt}

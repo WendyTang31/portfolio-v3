@@ -56,8 +56,9 @@ export function BirdFeetCaseStudy() {
       <section className="relative h-[100svh] w-full overflow-hidden bg-black">
         <ProjectImage
           src={birdFeetHero.image}
+          priority
           alt={birdFeetHero.title}
-          placeholderLabel="head-scene.png"
+          placeholderLabel="head-scene-screen.webp"
           accent={BIRD_FEET_ACCENT}
           className="absolute inset-0 h-full w-full object-cover"
         />

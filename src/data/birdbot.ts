@@ -2,9 +2,9 @@ export const birdbotHero = {
   title: "BURB",
   tagline:
     "A emu-tendon inspired walking bipedal leg that stores its intelligence in structure.",
-  video: "/projects/birdbot/hero-loop.mp4",
+  video: "/projects/birdbot/hero-loop-display.mp4",
   poster: "/projects/birdbot/hero-birdbot-assembly-wide.webp",
-  frontRender: "/projects/birdbot/render/front.png",
+  frontRender: "/projects/birdbot/render/front-screen.webp",
 };
 
 export const birdbotMeta = {
@@ -81,7 +81,7 @@ export const birdbotProcessStages: ProcessStage[] = [
     n: "01",
     title: "Physical prototyping",
     body: "Designing the spring mechanism and joint assembly across three stages of fidelity, because the only way to feel where the real engineering lives — torque, tendon routing, belt tension, stiffness — is to build at real scale, not in CAD.",
-    media: "physical-prototype.png",
+    media: "physical-prototype-screen.webp",
   },
   {
     n: "02",

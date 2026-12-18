@@ -43,14 +43,14 @@ export const havenExisting = {
   body: "Most elder-care monitors can detect falls, track health data, and send alerts — but they still feel like surveillance. They intrude on daily life.",
   formNote:
     "Cold, boxy, hard edges. Security-camera language. White medical plastic. A black lens as an eye, always watching.",
-  image: "context.png",
+  image: "context-screen.webp",
 };
 
 /** Vision */
 export const havenVision = {
   label: "What if",
   body: "Imagine a care-monitoring device that is not surveillance — but a way to bond seniors and caregivers. It gives the senior privacy, and the caregiver a sense of ease.",
-  image: "haven.png",
+  image: "haven-screen.webp",
 };
 
 /** Interviews */

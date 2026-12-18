@@ -96,7 +96,7 @@ export function RoverCaseStudy() {
             <ProjectImage
               src={roverHero.frontRender}
               alt={roverHero.frontRenderAlt}
-              placeholderLabel="front-render.png"
+              placeholderLabel="front-render-screen.webp"
               accent={ROVER_ACCENT}
               className="h-auto w-full object-contain"
             />

@@ -115,7 +115,7 @@ export function AliasCaseStudy() {
               file={aliasMask.imageFile}
               caption={aliasMask.imageAlt}
               alt={aliasMask.imageAlt}
-              aspect="w-full"
+              aspect="aspect-video"
               fit="contain"
             />
           </FadeUp>
@@ -167,7 +167,7 @@ export function AliasCaseStudy() {
                     file={aliasNature.image}
                     caption={aliasNature.imageAlt}
                     alt={aliasNature.imageAlt}
-                    aspect="w-full"
+                    aspect="aspect-[934/311]"
                     fit="contain"
                   />
                 </div>
@@ -180,7 +180,7 @@ export function AliasCaseStudy() {
                     file={aliasMarket.image}
                     caption={aliasMarket.imageAlt}
                     alt={aliasMarket.imageAlt}
-                    aspect="w-full"
+                    aspect="aspect-video"
                     fit="contain"
                   />
                 </div>
@@ -224,7 +224,7 @@ export function AliasCaseStudy() {
                 file={aliasResearch.test1.image}
                 caption={aliasResearch.test1.summary}
                 alt={aliasResearch.test1.summary}
-                aspect="w-full"
+                aspect="aspect-video"
                 fit="contain"
               />
             </div>
@@ -233,7 +233,7 @@ export function AliasCaseStudy() {
                 file={aliasResearch.test1.photo}
                 caption={aliasResearch.test1.photoAlt}
                 alt={aliasResearch.test1.photoAlt}
-                aspect="w-full"
+                aspect="aspect-[3207/2334]"
                 fit="contain"
               />
             </div>
@@ -252,7 +252,7 @@ export function AliasCaseStudy() {
                 file={aliasResearch.test2.image}
                 caption={aliasResearch.test2.summary}
                 alt={aliasResearch.test2.summary}
-                aspect="w-full"
+                aspect="aspect-[1876/1160]"
                 fit="contain"
               />
             </div>
@@ -261,7 +261,7 @@ export function AliasCaseStudy() {
                 file={aliasResearch.test2.photo}
                 caption={aliasResearch.test2.photoAlt}
                 alt={aliasResearch.test2.photoAlt}
-                aspect="w-full"
+                aspect="aspect-[3/2]"
                 fit="contain"
               />
             </div>
@@ -281,7 +281,7 @@ export function AliasCaseStudy() {
                 file={aliasResearch.test3.systemsMap}
                 caption={aliasResearch.test3.systemsMapAlt}
                 alt={aliasResearch.test3.systemsMapAlt}
-                aspect="w-full"
+                aspect="aspect-[1800/1013]"
                 fit="contain"
               />
             </div>

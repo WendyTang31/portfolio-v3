@@ -4,11 +4,43 @@ import { Link } from "react-router-dom";
 import preview from "../assets/goose-preview.png";
 import indexUrl from "../assets/goose.index.bin?url";
 import payloadUrl from "../assets/goose.payload.bin?url";
+import filmUrl from "../assets/goose.film.bin?url";
 
 type Entry = [name: string, mime: string, length: number];
 type Story = {
-  mount: (node: HTMLElement, files: Record<string, string>) => () => void;
+  mount: (node: HTMLElement, files: Record<string, string>, film: () => AsyncGenerator<ArrayBuffer>) => () => void;
 };
+
+async function* streamFilm(key: CryptoKey, signal: AbortSignal) {
+  const response = await fetch(filmUrl, { signal });
+  if (!response.ok || !response.body) throw new Error("Film unavailable");
+  const reader = response.body.getReader();
+  // 128 KiB of MP4 data plus the IV and authentication tag.
+  const block = new Uint8Array(131072 + 28);
+  let used = 0;
+  const decrypt = () => crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: block.slice(0, 12) }, key, block.subarray(12, used),
+  );
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      for (let start = 0; start < value.length;) {
+        const size = Math.min(block.length - used, value.length - start);
+        block.set(value.subarray(start, start + size), used);
+        start += size;
+        used += size;
+        if (used === block.length) {
+          yield await decrypt();
+          used = 0;
+        }
+      }
+    }
+    if (used) yield await decrypt();
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+}
 
 async function download(url: string, signal: AbortSignal) {
   const response = await fetch(url, { signal });
@@ -114,7 +146,7 @@ export function GooseGate() {
       setStatus("loading");
       const { story, files } = await loadStory(index.entries, index.key, signal);
       if (!target.current || signal.aborted) return;
-      const unmount = story.mount(target.current, files);
+      const unmount = story.mount(target.current, files, () => streamFilm(index.key, signal));
       signal.addEventListener("abort", () => queueMicrotask(unmount), { once: true });
       setStatus("open");
       window.scrollTo(0, 0);

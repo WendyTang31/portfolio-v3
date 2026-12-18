@@ -1,40 +1,19 @@
 import { aliasLiquid } from "../../data/alias";
-import { AliasMedia } from "./AliasMedia";
 
 export function LiquidStudio() {
+  const editor = aliasLiquid.liveHref + "en/";
   return (
-    <div className="mt-16">
+    <div id="studio" tabIndex={-1} className="mt-16" style={{scrollMarginTop:"6vh"}}>
       <p className="alias-body text-[var(--dark-ink)]/80">
         {aliasLiquid.studioBefore}
         <span className="alias-ai-mark">{aliasLiquid.studioEmphasis}</span>
         {aliasLiquid.studioAfter}
       </p>
-      <p className="alias-body mt-5">
-        <a
-          href={aliasLiquid.liveHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="alias-link"
-        >
-          {aliasLiquid.liveLabel}
-        </a>
-      </p>
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
-        {aliasLiquid.tools.map((tool) => (
-          <figure key={tool.file}>
-            <AliasMedia
-              file={tool.file}
-              caption={tool.footnote}
-              alt={tool.alt}
-              dark
-              aspect="w-full"
-            />
-            <figcaption className="alias-caption mt-3 text-[var(--dark-ink)]/45">
-              {tool.footnote}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+      <a className="studioDemo" href={editor} target="_blank" rel="noopener noreferrer"
+        aria-label="Try Liquid Studio in English (opens in a new tab)">
+        <video src={editor+"Tutorial.mp4"} autoPlay muted loop playsInline preload="metadata" aria-hidden="true"/>
+        <span>Try Liquid Studio ↗</span>
+      </a>
     </div>
   );
 }

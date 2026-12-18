@@ -1,0 +1,20 @@
+.inkIndex{position:fixed;z-index:80;top:clamp(76px,12vh,132px);left:clamp(6px,3vw,52px);color:#161616;font:500 15px/1.3 var(--font-sans,system-ui)}
+.inkIndex button{display:grid;place-items:center;cursor:pointer;width:48px;height:48px;border:0;background:none;padding:0;position:relative;z-index:1}
+.inkIndex svg{filter:drop-shadow(0 0 1.3px #fffc)}
+.inkIndex circle{transform-origin:24px 24px;transition:transform .34s cubic-bezier(.45,0,.22,1) .1s}
+.inkIndex[data-open=true] circle{transform:translateX(-8.6px) scale(.58);transition-delay:0s}
+.inkIndex[data-open=true] circle+circle{transform:translateX(8.6px) scale(.58)}
+#inkChapters{position:absolute;top:0;left:0;box-sizing:border-box;padding:52px 15px 14px;width:min(246px,90vw);max-height:76dvh;overflow:auto;border-radius:22px;background:#fdfcf9;box-shadow:0 10px 48px #0002;clip-path:circle(0 at 24px 24px);visibility:hidden;transition:clip-path .22s,visibility 0s .22s}
+.inkIndex[data-open=true] #inkChapters{visibility:visible;clip-path:circle(520px at 24px 24px);transition:clip-path .46s cubic-bezier(.2,.65,.3,1) .32s}
+#inkChapters a{display:flex;align-items:center;gap:16px;color:inherit;text-decoration:none;padding:11px 8px;border-radius:9px}
+#inkChapters small{font:11px monospace;color:#777}
+#inkChapters a[aria-current] small{color:#af5000;font-weight:bold}
+#inkChapters a:hover,#inkChapters a:focus-visible{background:#eeeae2}
+.studioDemo{position:relative;display:grid;place-items:center;margin:32px auto 0;isolation:isolate;background:#15191f}
+.studioDemo video{width:100%;display:block;pointer-events:none}
+.studioDemo span{position:absolute;background:#fdfcf9;color:#141414;padding:14px 22px;border-radius:40px;font:500 16px system-ui;opacity:0;transform:translateY(6px);transition:.22s}
+.studioDemo:after{content:"";position:absolute;inset:0;background:#0005;opacity:0;transition:.22s}
+.studioDemo:is(:hover,:focus-visible):after,.studioDemo:is(:hover,:focus-visible) span{opacity:1;transform:none}
+.studioDemo span{z-index:1}
+@media(hover:none){.studioDemo span{opacity:1;bottom:12px;font-size:13px;padding:10px 16px;transform:none}}
+@media(prefers-reduced-motion:reduce){.inkIndex circle,.inkIndex #inkChapters,.inkIndex[data-open=true] #inkChapters,.studioDemo span,.studioDemo:after{transition:none}}

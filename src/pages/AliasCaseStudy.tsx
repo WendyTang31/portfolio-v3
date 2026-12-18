@@ -6,6 +6,7 @@ import "../alias.css";
 import { Footer } from "../components/Footer";
 import { ProjectNav } from "../components/case-study/ProjectNav";
 import { AliasMedia } from "../components/alias/AliasMedia";
+import { InkNav } from "../components/alias/InkNav";
 import { LiquidStudio } from "../components/alias/LiquidPixel";
 import { MediaSlideCarousel } from "../components/rover/MediaSlideCarousel";
 import {
@@ -55,7 +56,8 @@ export function AliasCaseStudy() {
 
   return (
     <div className="alias-page min-h-screen">
-      <section className="relative h-[100svh] w-full overflow-hidden bg-[var(--dark)]">
+      <InkNav />
+      <section id="overview" tabIndex={-1} className="relative h-[100svh] w-full overflow-hidden bg-[var(--dark)]">
         <AliasMedia
           file="hero-short.mp4"
           caption={aliasHero.videoCaption}
@@ -106,7 +108,7 @@ export function AliasCaseStudy() {
         </p>
       </section>
 
-      <section className="alias-section">
+      <section id="mask" tabIndex={-1} className="alias-section">
         <div className="alias-wrap">
           <FadeUp>
             <AliasMedia
@@ -153,7 +155,7 @@ export function AliasCaseStudy() {
         </FadeUp>
       </section>
 
-      <section className="alias-section">
+      <section id="signals" tabIndex={-1} className="alias-section">
         <div className="alias-wrap">
           <FadeUp>
             <div className="alias-pair">
@@ -201,7 +203,7 @@ export function AliasCaseStudy() {
         </FadeUp>
       </section>
 
-      <section className="alias-section">
+      <section id="research" tabIndex={-1} className="alias-section">
         <div className="alias-wrap">
           <FadeUp>
             <h2 className="text-2xl font-semibold tracking-tight md:text-[1.75rem]">{aliasResearch.intro}</h2>
@@ -314,7 +316,7 @@ export function AliasCaseStudy() {
         </div>
       </section>
 
-      <section className="alias-dark alias-section">
+      <section id="liquid" tabIndex={-1} className="alias-dark alias-section">
         <div className="alias-wrap">
           <FadeUp>
             <h2 className="alias-h2 text-[var(--glow)]">{aliasLiquid.h2}</h2>
@@ -398,7 +400,7 @@ export function AliasCaseStudy() {
         </div>
       </section>
 
-      <section className="alias-section">
+      <section id="prototype" tabIndex={-1} className="alias-section">
         <div className="alias-wrap">
           <FadeUp>
             <h2 className="alias-h2">{aliasMaking.h2}</h2>
@@ -459,7 +461,7 @@ export function AliasCaseStudy() {
         </FadeUp>
       </section>
 
-      <section className="alias-section">
+      <section id="credits" tabIndex={-1} className="alias-section">
         <FadeUp className="alias-wrap grid gap-8 text-sm leading-relaxed text-[var(--ink-soft)] md:grid-cols-2">
           <div>
             <p className="alias-mono text-[10px] uppercase tracking-[0.16em]">Role</p>

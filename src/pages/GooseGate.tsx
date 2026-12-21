@@ -5,10 +5,12 @@ import preview from "../assets/goose-preview.png";
 import indexUrl from "../assets/goose.index.bin?url";
 import payloadUrl from "../assets/goose.payload.bin?url";
 import filmUrl from "../assets/goose.film.bin?url";
+import trioUrl from "../assets/goose.trio.bin?url";
+import homeUrl from "../assets/goose.home.bin?url";
 
 type Entry = [name: string, mime: string, length: number];
 type Story = {
-  mount: (node: HTMLElement, files: Record<string, string>, film: () => AsyncGenerator<ArrayBuffer>) => () => void;
+  mount: (node: HTMLElement, files: Record<string, string>, film: () => AsyncGenerator<ArrayBuffer>, render: (name: "home" | "trio") => Promise<string>) => () => void;
 };
 
 async function* streamFilm(key: CryptoKey, signal: AbortSignal) {
@@ -89,7 +91,17 @@ async function loadStory(entries: Entry[], key: CryptoKey, signal: AbortSignal) 
   }
   const story: Story = await import(/* @vite-ignore */ files.page);
   signal.throwIfAborted();
-  return { story, files };
+  async function loadRender(name: "home" | "trio") {
+    const path = name + ".png";
+    if (files[path]) return files[path];
+    const image = await download(name === "home" ? homeUrl : trioUrl, signal);
+    const png = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: image.slice(0, 12) }, key, image.subarray(12),
+    );
+    signal.throwIfAborted();
+    return files[path] ??= URL.createObjectURL(new Blob([png], { type: "image/png" }));
+  }
+  return { story, files, loadRender };
 }
 
 const mono = "inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.17em]";
@@ -144,9 +156,9 @@ export function GooseGate() {
       }
       if (field.current) field.current.value = "";
       setStatus("loading");
-      const { story, files } = await loadStory(index.entries, index.key, signal);
+      const { story, files, loadRender } = await loadStory(index.entries, index.key, signal);
       if (!target.current || signal.aborted) return;
-      const unmount = story.mount(target.current, files, () => streamFilm(index.key, signal));
+      const unmount = story.mount(target.current, files, () => streamFilm(index.key, signal), loadRender);
       signal.addEventListener("abort", () => queueMicrotask(unmount), { once: true });
       setStatus("open");
       window.scrollTo(0, 0);

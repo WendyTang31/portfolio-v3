@@ -1,3 +1,4 @@
+import interUrl from "../assets/goose-inter.woff2?url";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -137,6 +138,15 @@ export function GooseGate() {
   const busy = status === "checking" || status === "loading";
 
   useEffect(() => {
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.href = interUrl;
+    link.as = "font";
+    link.type = "font/woff2";
+    link.crossOrigin = "anonymous";
+    document.head.append(link);
+    const previousTitle = document.title;
+    document.title = "Goose | Fangzhuo (Wendy) Tang";
     const robots = document.createElement("meta");
     robots.name = "robots";
     robots.content = "noindex, nofollow";
@@ -152,6 +162,8 @@ export function GooseGate() {
     window.addEventListener("pageshow", restore);
     return () => {
       close();
+      document.title = previousTitle;
+      link.remove();
       robots.remove();
       window.removeEventListener("pagehide", close);
       window.removeEventListener("pageshow", restore);
@@ -194,6 +206,7 @@ export function GooseGate() {
 
   return (
     <>
+      <style>{`@font-face{font-family:GooseInter;src:url("${interUrl}") format("woff2");font-weight:100 900;font-display:swap} #project-password,main:has(#project-password){font-family:GooseInter,sans-serif}`}</style>
       {status !== "open" && (
         <main className="relative grid min-h-[100svh] place-items-center bg-[#faf9f7] px-6 py-20">
           <Link to="/#work" className={mono + " absolute left-6 top-6 py-2 hover:underline sm:left-10 sm:top-8"}>
@@ -209,7 +222,7 @@ export function GooseGate() {
             <div className="sm:max-w-[21rem]">
               <p className={mono + " text-stone-600"}>Private project</p>
               <h1 className="mt-3 text-5xl font-medium tracking-tight sm:text-6xl">Goose</h1>
-              <p className="mt-4 text-sm leading-relaxed text-stone-600">Design consulting for the robot works.</p>
+              <p className="mt-4 text-sm leading-relaxed text-stone-600">Industrial design for a home robot.</p>
               <form onSubmit={unlock} className="mt-8" aria-busy={busy}>
                 <label htmlFor="project-password" className="sr-only">Password</label>
                 <input id="project-password" type="password" ref={field} placeholder="Password"

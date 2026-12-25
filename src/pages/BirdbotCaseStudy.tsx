@@ -212,16 +212,16 @@ export function BirdbotCaseStudy({ standalone = false }: { standalone?: boolean 
             {gaitResults.body}
           </p>
           <div className="mt-10 flex justify-center">
-            <div className="flex items-stretch gap-3">
+            <div className="flex min-w-0 max-w-full items-stretch gap-2 sm:gap-3">
               <ViewportVideo
-                className="h-auto w-auto max-h-[92vh] max-w-full object-contain"
+                className="h-auto w-auto min-w-0 max-h-[92vh] max-w-full object-contain"
                 src={gaitResults.video}
                 autoPlay
                 muted
                 loop
                 playsInline
               />
-              <div className="flex w-[6.5rem] shrink-0 flex-col justify-around py-[3%]">
+              <div className="flex w-20 sm:w-[6.5rem] shrink-0 flex-col justify-around py-[3%]">
                 {gaitResults.gaitLabels.map((label, index) => (
                   <div key={label} className="flex flex-col gap-0.5">
                     <span className="font-mono text-[8px] uppercase tracking-widest text-gray-400">

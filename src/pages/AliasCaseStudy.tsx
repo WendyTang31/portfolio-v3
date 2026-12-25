@@ -355,7 +355,7 @@ export function AliasCaseStudy() {
                     dark
                     aspect="aspect-[4/3]"
                   />
-                  <figcaption className="alias-caption mt-2 text-[10px] text-[var(--dark-ink)]/40">
+                  <figcaption className="alias-caption mt-2 [overflow-wrap:anywhere] text-[10px] text-[var(--dark-ink)]/40">
                     {image.caption}
                   </figcaption>
                 </figure>

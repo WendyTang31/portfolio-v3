@@ -30,13 +30,13 @@ export function HeroSection() {
           initial="initial"
           animate="animate"
           variants={{
-            animate: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } },
+            animate: { transition: { staggerChildren: 0.06, delayChildren: 0.04 } },
           }}
           className="mt-8 flex flex-col md:mt-10"
         >
           <motion.h1
             variants={fadeUp}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.52, ease: [0.16, 1, 0.3, 1] }}
             className="text-hero-display w-full max-w-6xl font-normal tracking-tight text-[#111] lg:max-w-[90%]"
           >
             {SITE.heroHeadline}
@@ -44,7 +44,7 @@ export function HeroSection() {
           <div className="mt-5 flex flex-col items-start justify-between gap-5 md:mt-6 md:flex-row md:items-end">
             <motion.p
               variants={fadeUp}
-              transition={{ duration: 0.8, ease: "easeOut" }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
               className="text-hero-subline max-w-3xl text-[#4a4a48]"
             >
               {SITE.heroDescription}

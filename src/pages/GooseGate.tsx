@@ -8,13 +8,19 @@ import filmUrl from "../assets/goose.film.bin?url";
 import trioUrl from "../assets/goose.trio.bin?url";
 import homeUrl from "../assets/goose.home.bin?url";
 
-type Entry = [name: string, mime: string, length: number];
+import phoneUrl from "../assets/goose.phone.bin?url";
+import { gunzipSync } from "fflate";
+const bundles = import.meta.glob<string>("../assets/goose.*.bin", { query: "?url", import: "default", eager: true });
+type Entry = [name: string, mime: string, length: number, group: string];
 type Story = {
-  mount: (node: HTMLElement, files: Record<string, string>, film: () => AsyncGenerator<ArrayBuffer>, render: (name: "home" | "trio") => Promise<string>) => () => void;
+  mount: (node: HTMLElement, files: Record<string, string>, film: () => AsyncGenerator<ArrayBuffer>, render: (name: string) => Promise<string>) => () => void;
 };
 
 async function* streamFilm(key: CryptoKey, signal: AbortSignal) {
-  const response = await fetch(filmUrl, { signal });
+  const network = (navigator as Navigator & {connection?: {saveData?: boolean; effectiveType?: string; downlink?: number}}).connection;
+  const light = matchMedia("(max-width: 800px), (pointer: coarse)").matches ||
+    network?.saveData || (network?.downlink ?? 10) < 3 || /2g|3g/.test(network?.effectiveType ?? "");
+  const response = await fetch(light ? phoneUrl : filmUrl, { signal });
   if (!response.ok || !response.body) throw new Error("Film unavailable");
   const reader = response.body.getReader();
   // 128 KiB of MP4 data plus the IV and authentication tag.
@@ -74,24 +80,40 @@ async function openIndex(password: string, signal: AbortSignal) {
 }
 
 async function loadStory(entries: Entry[], key: CryptoKey, signal: AbortSignal) {
-  const bytes = await download(payloadUrl, signal);
-  const content = await crypto.subtle.decrypt(
-    { name: "AES-GCM", iv: bytes.slice(0, 12) }, key, bytes.subarray(12),
-  );
-  signal.throwIfAborted();
   const files: Record<string, string> = {};
   signal.addEventListener("abort", () => {
     Object.values(files).forEach(url => URL.revokeObjectURL(url));
   }, { once: true });
-  let offset = 0;
-  for (const [name, type, length] of entries) {
-    const blob = new Blob([new Uint8Array(content, offset, length)], { type });
-    files[name] = URL.createObjectURL(blob);
-    offset += length;
+  const pending = new Map<string, Promise<string>>();
+  async function unpack(group: string) {
+    const url = group === "payload" ? payloadUrl : bundles["../assets/goose." + group + ".bin"];
+    const bytes = await download(url, signal);
+    const zipped = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: bytes.slice(0, 12) }, key, bytes.subarray(12),
+    );
+    const data = typeof DecompressionStream !== "undefined"
+      ? new Uint8Array(await new Response(new Blob([zipped]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer())
+      : gunzipSync(new Uint8Array(zipped));
+    signal.throwIfAborted();
+    let offset = 0;
+    for (const [name, type, length, id] of entries) {
+      if (group !== id) continue;
+      files[name] = URL.createObjectURL(new Blob([data.slice(offset, offset + length)], { type }));
+      offset += length;
+    }
+    return group;
   }
+  await unpack("payload");
   const story: Story = await import(/* @vite-ignore */ files.page);
   signal.throwIfAborted();
-  async function loadRender(name: "home" | "trio") {
+  async function loadRender(name: string) {
+    if (name !== "home" && name !== "trio") {
+      if (!pending.has(name)) pending.set(name, unpack(name).catch(error => {
+        pending.delete(name);
+        throw error;
+      }));
+      return pending.get(name)!;
+    }
     const path = name + ".png";
     if (files[path]) return files[path];
     const image = await download(name === "home" ? homeUrl : trioUrl, signal);

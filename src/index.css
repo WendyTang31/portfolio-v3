@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap");
+
 @import "tailwindcss";
 @source not "../Public/projects/ALIAS/studio";
 
@@ -44,3 +44,6 @@
     letter-spacing: 0.01em;
   }
 }
+
+:where(a,button) { touch-action: manipulation; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }

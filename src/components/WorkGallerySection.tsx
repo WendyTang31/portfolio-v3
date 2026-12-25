@@ -62,7 +62,7 @@ function WorkCard({ work, index }: { work: Work; index: number }) {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ delay: index * 0.05 }}
+      transition={{ delay: Math.min(index, 2) * 0.035 }}
       tabIndex={work.locked && !work.href ? 0 : undefined}
       className="group flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black [a:hover_&]:shadow-[3px_3px_0px_rgba(17,17,17,0.12)]"
     >

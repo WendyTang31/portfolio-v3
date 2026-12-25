@@ -1,14 +1,14 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import { HomePage } from "./pages/HomePage";
-import { ContactPage } from "./pages/ContactPage";
-import { BirdbotCaseStudy } from "./pages/BirdbotCaseStudy";
-import { RoverCaseStudy } from "./pages/RoverCaseStudy";
-import { HavenCaseStudy } from "./pages/HavenCaseStudy";
-import { BirdFeetCaseStudy } from "./pages/BirdFeetCaseStudy";
-import { AliasCaseStudy } from "./pages/AliasCaseStudy";
-import { AliasGate } from "./components/alias/AliasGate";
+const ContactPage = lazy(() => import("./pages/ContactPage").then(m => ({default:m.ContactPage})));
+const BirdbotCaseStudy = lazy(() => import("./pages/BirdbotCaseStudy").then(m => ({default:m.BirdbotCaseStudy})));
+const RoverCaseStudy = lazy(() => import("./pages/RoverCaseStudy").then(m => ({default:m.RoverCaseStudy})));
+const HavenCaseStudy = lazy(() => import("./pages/HavenCaseStudy").then(m => ({default:m.HavenCaseStudy})));
+const BirdFeetCaseStudy = lazy(() => import("./pages/BirdFeetCaseStudy").then(m => ({default:m.BirdFeetCaseStudy})));
+const AliasCaseStudy = lazy(() => import("./pages/AliasCaseStudy").then(m => ({default:m.AliasCaseStudy})));
+const AliasGate = lazy(() => import("./components/alias/AliasGate").then(m => ({default:m.AliasGate})));
 import { GooseGate } from "./pages/GooseGate";
 
 function ScrollManager() {
@@ -22,7 +22,7 @@ function ScrollManager() {
       }, 100);
       return () => clearTimeout(timer);
     }
-    window.scrollTo(0, 0);
+    window.scrollTo({top:0,behavior:"instant"});
   }, [pathname, hash]);
 
   return null;
@@ -31,6 +31,7 @@ function ScrollManager() {
 export default function App() {
   return (
     <BrowserRouter>
+      <Suspense fallback={<div role="status" className="grid min-h-screen place-items-center">Loading…</div>}>
       <ScrollManager />
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -49,6 +50,7 @@ export default function App() {
           }
         />
       </Routes>
+      </Suspense>
       <Analytics />
     </BrowserRouter>
   );

@@ -98,8 +98,7 @@ export const works: Work[] = [
     accent: "#a9a39a",
     // Only the 36 × 32 preview belongs in the site. Keep the original private.
     heroImage: goosePreviewUrl,
-    isLive: false,
-    locked: true,
+    isLive: true,
     href: "/projects/goose",
   },
 ];

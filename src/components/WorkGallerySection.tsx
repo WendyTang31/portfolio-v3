@@ -117,8 +117,7 @@ export function WorkGallerySection() {
         <span className="font-bold text-gray-900">Selected Work</span>
       </motion.p>
 
-      {/* Put the second item of each pair underneath the first. Extra cards wrap normally. */}
-      <div className="mx-auto grid w-full max-w-[min(96vw,1760px)] auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 sm:[&>:nth-child(2)]:row-start-2 md:gap-5 lg:grid-cols-3 lg:gap-6 lg:[&>:nth-child(4)]:row-start-2">
+      <div className="mx-auto grid w-full max-w-[min(96vw,1760px)] auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3 lg:gap-6">
         {works.map((work, index) => (
           <WorkCardLink key={work.slug} work={work}>
             <WorkCard work={work} index={index} />

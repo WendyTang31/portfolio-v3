@@ -32,6 +32,32 @@ export const works: Work[] = [
     href: "/projects/alias",
   },
   {
+    slug: "goose",
+    title: "Goose",
+    subtitle: "Design consulting for the robot works.",
+    tags: ["Robotics", "Industrial Design", "Consulting"],
+    accent: "#a9a39a",
+    // Only the 36 × 32 preview belongs in the site. Keep the original private.
+    heroImage: goosePreviewUrl,
+    isLive: true,
+    href: "/projects/goose",
+  },
+  {
+    slug: "haven",
+    title: "Haven",
+    subtitle: "Care monitoring that bonds two generations — without surveillance.",
+    tags: ["Industrial Design", "AI Hardware", "Privacy", "Elder Care"],
+    accent: "#6e7a64",
+    heroImage: upscaledRenderUrl,
+    galleryImages: [
+      "/projects/haven/idea-3.png",
+      "/projects/haven/idea-2.png",
+      "/projects/haven/moodboard.png",
+    ],
+    isLive: true,
+    href: "/projects/haven",
+  },
+  {
     slug: "birdbot",
     title: "BURB",
     subtitle:
@@ -60,21 +86,6 @@ export const works: Work[] = [
     href: "/projects/rover",
   },
   {
-    slug: "haven",
-    title: "Haven",
-    subtitle: "Care monitoring that bonds two generations — without surveillance.",
-    tags: ["Industrial Design", "AI Hardware", "Privacy", "Elder Care"],
-    accent: "#6e7a64",
-    heroImage: upscaledRenderUrl,
-    galleryImages: [
-      "/projects/haven/idea-3.png",
-      "/projects/haven/idea-2.png",
-      "/projects/haven/moodboard.png",
-    ],
-    isLive: true,
-    href: "/projects/haven",
-  },
-  {
     slug: "bird-feet",
     title: "Landing Gripper",
     subtitle:
@@ -89,17 +100,6 @@ export const works: Work[] = [
     ],
     isLive: true,
     href: "/projects/bird-feet",
-  },
-  {
-    slug: "goose",
-    title: "Goose",
-    subtitle: "Design consulting for the robot works.",
-    tags: ["Robotics", "Industrial Design", "Consulting"],
-    accent: "#a9a39a",
-    // Only the 36 × 32 preview belongs in the site. Keep the original private.
-    heroImage: goosePreviewUrl,
-    isLive: true,
-    href: "/projects/goose",
   },
 ];
 
